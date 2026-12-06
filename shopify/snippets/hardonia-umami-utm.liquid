@@ -1,0 +1,13 @@
+{%- comment -%}
+  SPDX-License-Identifier: MIT
+  Hardonia 2.0 (Dawn 15.20) — Privacy-first Umami Analytics & UTM capture snippet.
+  Render in theme.liquid <head>: {% render 'hardonia-umami-utm' %}
+{%- endcomment -%}
+{%- if settings.umami_website_id != blank and settings.umami_script_url != blank -%}
+  <script
+    defer
+    src="{{ settings.umami_script_url | escape }}"
+    data-website-id="{{ settings.umami_website_id | escape }}"
+    data-auto-track="true"
+  ></script>
+{%- endif -%}
